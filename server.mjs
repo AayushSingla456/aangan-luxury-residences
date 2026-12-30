@@ -315,7 +315,7 @@ const operations = new Map([
   ['/api/admin/dashboard','admin.read'], ['/api/admin/homes','home.create'],
   ['/api/viewings','viewing.request'], ['/api/challenge','challenge.issue']
 ])
-const server = createServer(async (req, res) => {
+export async function handle(req, res) {
   headers(res)
   let action = 'request'
   res.on('finish', () => {
@@ -349,12 +349,16 @@ const server = createServer(async (req, res) => {
     if (e.retry) res.setHeader('Retry-After', String(e.retry))
     json(res,e.status || 500,{ error:e.status ? e.message : 'Server error.' })
   }
-})
-server.listen(port, host, () => {
-  const displayHost = host === '0.0.0.0' ? '127.0.0.1' : host
-  console.log('Aangan http://' + displayHost + ':' + server.address().port + '/')
-  if (!authenticate) console.log('Management disabled. Run npm run setup-admin and restart.')
-})
-server.on('close', () => { clearInterval(cleanup); db.close() })
-process.on('SIGTERM', () => server.close())
-process.on('SIGINT', () => server.close())
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const server = createServer(handle)
+  server.listen(port, host, () => {
+    const displayHost = host === '0.0.0.0' ? '127.0.0.1' : host
+    console.log('Aangan http://' + displayHost + ':' + server.address().port + '/')
+    if (!authenticate) console.log('Management disabled. Run npm run setup-admin and restart.')
+  })
+  server.on('close', () => { clearInterval(cleanup); db.close() })
+  process.on('SIGTERM', () => server.close())
+  process.on('SIGINT', () => server.close())
+}

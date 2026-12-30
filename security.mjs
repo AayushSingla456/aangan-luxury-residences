@@ -20,9 +20,11 @@ export function transport(production) {
     const expected = production ? origin : 'http://' + authority
     let ip = req.socket.remoteAddress
     if (production) {
-      // The app binds only to IPv4 loopback. The local TLS proxy must replace
-      // these two headers, never append or pass through client-supplied values.
-      check(ip === '127.0.0.1' && authority === new URL(origin).host &&
+      const trustedVercel = process.env.VERCEL === '1'
+      // The local TLS proxy or Vercel edge must replace these headers. The
+      // function is not reachable through the app's own public socket.
+      check((trustedVercel || ip === '127.0.0.1') &&
+        authority === new URL(origin).host &&
         req.headers['x-forwarded-proto'] === 'https', 'HTTPS required.', 403)
       ip = req.headers['x-real-ip'] ||
         (process.env.VERCEL ? String(req.headers['x-forwarded-for'] || '').split(',').at(-1)?.trim() : undefined)
