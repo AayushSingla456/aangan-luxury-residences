@@ -19,7 +19,7 @@ export async function createVerifier(password) {
 export function authentication(production) {
   let stored = process.env.ADMIN_VERIFIER
   if (!production && !stored && existsSync(local)) stored = readFileSync(local, 'utf8').trim()
-  if (!stored && !production) return null
+  if (!stored && (!production || process.env.DISABLE_ADMIN === '1')) return null
   const match = format.exec(stored || '')
   if (!match) throw new Error('Configure ADMIN_VERIFIER using npm run setup-admin -- --production.')
   return async password => timingSafeEqual(await hash(password, match[1]), Buffer.from(match[2], 'hex'))
