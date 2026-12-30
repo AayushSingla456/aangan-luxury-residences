@@ -23,6 +23,9 @@ for(const [width,height] of [[1440,900],[390,844],[320,680],[768,1024],[1024,760
  await p.waitForTimeout(1750)
  const shot=label=>p.screenshot({path:'.impeccable/review/'+width+label+'.jpg',quality:88})
  await shot('cover')
+ assert(await p.locator('header .brand small').isVisible())
+ assert(await p.locator('#peek span').isVisible())
+ assert(await p.locator('nav').evaluate(nav=>nav.getBoundingClientRect().right<=nav.parentElement.getBoundingClientRect().right+1))
  if(width===390){
    const client=await p.context().newCDPSession(p)
    for(const [type,x] of [['touchStart',300],['touchMove',220],['touchMove',80],['touchEnd',0]])
@@ -39,6 +42,8 @@ for(const [width,height] of [[1440,900],[390,844],[320,680],[768,1024],[1024,760
  await click('.actions [data-act=open]')
  await p.waitForTimeout(650)
  await shot('detail')
+ const viewing=await p.locator('#overview [data-act=book]').boundingBox()
+ assert(viewing && viewing.y+viewing.height<=height,'Viewing action below the fold at '+width)
  if(live&&[1440,390].includes(width)){
    const slider=p.frameLocator('iframe').locator('input')
    await slider.press('End')

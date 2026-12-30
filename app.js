@@ -281,7 +281,7 @@ function showCover(delta=0){
   $('#location').textContent=h.location
   $('#position').textContent=num(current+1)
   $('#total').textContent=num(homes.length)
-  gsap.to('.track i',{scaleX:(current+1)/homes.length,duration:quiet?0:.4,overwrite:true,ease:'power2.out'})
+  $('#peek').setAttribute('aria-label','Next residence, '+next.name)
   $('#peek').innerHTML='<span><small>Up next</small>'+safe(next.name)+'</span><img alt="" src="'+safe(next.images[0])+'">'
   for(const el of $$('.pager,#peek'))el.hidden=homes.length===1
   screenFilm(h)
@@ -496,7 +496,7 @@ function panel(dialog,content,style=''){
     if(matchMedia('(max-width:980px)').matches)approachStudy.observe(study)
     else revealStudy()
     gsap.to(dialog,{opacity:1,duration:.4,ease:'sine.out'})
-    gsap.fromTo(overview,{y:15},{y:0,duration:.5,ease:'power3.out',overwrite:true})
+    gsap.fromTo(overview,{y:8},{y:0,duration:.4,ease:'power3.out',overwrite:true})
   }else gsap.to(dialog,{opacity:1,y:0,duration:.28,ease:'power2.out',force3D:true})
   if(!details&&$('.menu',dialog)){
     gsap.from($$('.menu > *',dialog).slice(0,6),{
@@ -565,9 +565,11 @@ function prepareDetails(h){
   sheetContent.innerHTML=bar('Residence',h)
   overview.innerHTML=`<p>${safe(h.location)}</p><h2>${safe(h.name)}</h2>
   <strong>${money(h)}</strong><div class="facts"><span>${h.beds} bedrooms</span><span>${h.baths} bathrooms</span><span>${h.area.toLocaleString('en-IN')} sq ft</span></div>
-  <p>${safe(h.description)}</p>
-  ${btn('book','Request a viewing '+more,'primary',h.id)}<br>
+  <div class="residenceActions">
+  ${btn('book','Request a viewing '+more,'primary',h.id)}
   ${btn('film',icon('play')+' Play film','under',h.id)}
+  </div>
+  <p>${safe(h.description)}</p>
   `
   pending.delete(galleryStage)
   const first=photograph(h.images[0],h.name+' view 1')
@@ -591,7 +593,7 @@ function book(h){
   const min=new Date(Date.now()+86400000+19800000).toISOString().slice(0,10)
   panel(booking,bar('Aangan')+`<form id="request">
     <h2>Private viewing</h2>
-    <p>Portfolio demo with fictional guests only. Requests stay on the demo server for 30 days. No messages are sent. <a href="/privacy" target="_blank" rel="noopener"><u>Privacy &amp; terms</u></a></p>
+    <p>Use fictional guests only. The demo server stores requests temporarily. No appointment is booked or message sent. <a href="/privacy" target="_blank" rel="noopener"><u>Privacy &amp; terms</u></a></p>
     <label>Residence<select name="homeId">${homes.map(x=>'<option value="'+safe(x.id)+'" '+(x===h?'selected':'')+'>'+safe(x.name)+'</option>').join('')}</select></label>
     <label>Demo guest<select name="name"><option>Demo Guest</option><option>Sample Visitor</option><option>Portfolio Guest</option></select></label>
     <label>Preferred date<input type="date" required name="date" min="${min}"></label>
@@ -629,7 +631,7 @@ function book(h){
       const result=await response.json()
       if(!response.ok)throw Error(result.error||'Check the details and try again.')
       if(!form.isConnected)return
-      panel(booking,bar('Aangan')+'<div class="info"><h2>Request saved</h2><p>'+safe(home(data.homeId).name)+' on '+safe(new Date(data.date+'T12:00').toLocaleDateString('en-IN',{dateStyle:'long'}))+' at '+safe(data.time)+' IST.</p><p>This demo request is available in Management. No appointment has been confirmed.</p><p>Request reference<br>'+safe(result.id)+'</p>'+btn('close','Done','primary')+'</div>')
+      panel(booking,bar('Aangan')+'<div class="info"><h2>Request saved</h2><p>'+safe(home(data.homeId).name)+' on '+safe(new Date(data.date+'T12:00').toLocaleDateString('en-IN',{dateStyle:'long'}))+' at '+safe(data.time)+' IST.</p><p>This sample request is temporary. No appointment has been booked.</p><p>Request reference<br>'+safe(result.id)+'</p>'+btn('close','Done','primary')+'</div>')
     }catch(err){
       $('.error',form).textContent=err instanceof TypeError?'Connection lost. Reconnect and try again.':err.message
       if(form.isConnected)await refresh()

@@ -341,7 +341,7 @@ export async function handle(req, res) {
       const href = contact?.startsWith('http') ? contact : 'mailto:'+contact
       const link = contact ? '<a href="'+href+'">'+contact+'</a>' : 'the person who provided this local preview'
       res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8' })
-      return res.end(readFileSync(join(root,'privacy.html'),'utf8').replace('{{contact}}',link))
+      return res.end(readFileSync(join(root,'privacy.html'),'utf8').replace(/<a data-contact .*?<\/a>/, () => link))
     }
     await serve(req, res, path)
   } catch (e) {

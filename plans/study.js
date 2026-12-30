@@ -5,7 +5,11 @@ window.hairline = ({ mount, range }) => {
     const svg = HL.mk('svg', { viewBox: '69 0 262 320', 'aria-hidden': 'true' }, stage);
     const gap = () => HL.lerp(range[0], range[2], slider.valueAsNumber / 100);
     const villa = mount({ stage, svg, read: {}, embedded: true }, gap());
+    let lastValue;
     function update() {
+      // The range input rounds to whole steps, even on high-refresh displays.
+      if (lastValue === slider.value) return;
+      lastValue = slider.value;
       slider.style.setProperty('--gap', slider.value + '%');
       slider.setAttribute('aria-valuetext', slider.value + '% apart');
       villa.set(gap());
@@ -33,7 +37,8 @@ window.hairline = ({ mount, range }) => {
           update();
           return;
         }
-        gsap.to(slider, { value:82, delay:.16, duration:.64, ease:'power3.inOut', onUpdate:update });
+        // Let the sheet finish compositing before redrawing the villa.
+        gsap.to(slider, { value:82, delay:host ? .48 : .16, duration:.64, ease:'power3.inOut', onUpdate:update });
       }, {threshold:.45});
       function observeWhenVisible(){
         if (!host||host.open) tour.observe(stage);
