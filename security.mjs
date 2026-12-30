@@ -24,7 +24,8 @@ export function transport(production) {
       // these two headers, never append or pass through client-supplied values.
       check(ip === '127.0.0.1' && authority === new URL(origin).host &&
         req.headers['x-forwarded-proto'] === 'https', 'HTTPS required.', 403)
-      ip = req.headers['x-real-ip']
+      ip = req.headers['x-real-ip'] ||
+        (process.env.VERCEL ? String(req.headers['x-forwarded-for'] || '').split(',').at(-1)?.trim() : undefined)
       check(typeof ip === 'string' && isIP(ip), 'Invalid proxy configuration.', 403)
       res.setHeader('Strict-Transport-Security', 'max-age=31536000')
     } else {

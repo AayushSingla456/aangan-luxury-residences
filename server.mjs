@@ -10,8 +10,9 @@ import { authentication } from './credentials.mjs'
 import { check, event, transport, headers, safeguards } from './security.mjs'
 
 const root = import.meta.dirname
+const production = process.env.NODE_ENV === 'production'
 const port = Number(process.env.PORT ?? 4545)
-const host = '127.0.0.1'
+const host = production ? (process.env.HOST || '0.0.0.0') : '127.0.0.1'
 const token = () => randomBytes(24).toString('base64url')
 const statuses = ['Pending', 'Confirmed', 'Completed', 'Cancelled']
 const sessions = new Map()
@@ -21,10 +22,10 @@ const photos = () => readdirSync(join(root, 'media'), { withFileTypes: true })
   .filter(f => f.isFile() && /^[\w-]+\.(webp|jpe?g|png|avif)$/i.test(f.name))
   .map(f => '/media/' + f.name).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
 
-const production = process.env.NODE_ENV === 'production'
 const identify = transport(production)
 const authenticate = authentication(production)
-const dbPath = process.env.DB_PATH || (production ? 'portfolio-demo.sqlite' : 'estate.sqlite')
+const dbPath = process.env.DB_PATH ||
+  (production ? (process.env.VERCEL ? '/tmp/aangan.sqlite' : 'portfolio-demo.sqlite') : 'estate.sqlite')
 if (production) {
   check(/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(process.env.PRIVACY_EMAIL || ''),
     'Set PRIVACY_EMAIL to a monitored public contact address.')
@@ -347,7 +348,8 @@ const server = createServer(async (req, res) => {
   }
 })
 server.listen(port, host, () => {
-  console.log('Aangan http://' + host + ':' + server.address().port + '/')
+  const displayHost = host === '0.0.0.0' ? '127.0.0.1' : host
+  console.log('Aangan http://' + displayHost + ':' + server.address().port + '/')
   if (!authenticate) console.log('Management disabled. Run npm run setup-admin and restart.')
 })
 server.on('close', () => { clearInterval(cleanup); db.close() })
