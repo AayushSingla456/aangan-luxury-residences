@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villa floor comparison</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --paper: #f4f2eb;
+    --ink: #222b25;
+    --hairline-plate: var(--paper);
+    --hairline-hi: var(--ink);
+    --hairline-edge: #49544b;
+    --hairline-mid: #747e72;
+    --hairline-lo: #a3aa9c;
+    --hairline-stroke: 1.05;
+  }
+  body {
+    margin: 0; height: 100dvh; display: grid; grid-template-rows: minmax(0,1fr) 48px;
+    background: var(--paper); color: var(--ink);
+  }
+  #stage { width: 100%; height: 100%; aspect-ratio: auto; cursor: ns-resize; touch-action: none; overflow:hidden }
+  .level { will-change:transform; pointer-events:none }
+  label {
+    justify-self: center; width: min(80%, 360px); display: flex; align-items: center;
+    gap: 12px; font: 12px/1 system-ui,sans-serif;
+  }
+  input {
+    appearance: none; flex: 1; min-width: 0; margin: 0; height: 44px; cursor: ew-resize;
+    background: linear-gradient(to right, var(--ink) var(--gap), var(--hairline-lo) var(--gap)) center / 100% 1px no-repeat;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--ink); border: 2px solid var(--paper); outline: 1px solid var(--ink);
+  }
+  input::-moz-range-thumb {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ink); border: 2px solid var(--paper); outline: 1px solid var(--ink);
+  }
+  input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+  @media (prefers-reduced-motion: reduce) { #stage * { transition: none } }
+  @media (forced-colors: active) { input { appearance: auto } }
+</style>
+</head>
+<body>
+<div id="stage" data-hairline="villa" role="img"
+  aria-label="Two-storey villa. Bedrooms and terrace above an open living, dining and kitchen level. Drag the floors vertically or use the slider to change their separation."></div>
+<label>Stack<input type="range" min="0" max="100" value="82" aria-label="Floor separation">Split</label>
+<script src="/media/gsap.min.js"></script>
+<script src="kernel.js"></script>
+<script src="/plans/study.js"></script>
+<script src="villa.js"></script>
+</body>
+</html>

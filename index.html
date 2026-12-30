@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aangan | Private homes in India</title>
+<meta name="description" content="Explore a portfolio collection of Indian residences, from garden houses in Bengaluru to pool villas in Goa.">
+<link rel="preload" as="font" href="/media/bodoni.ttf" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="/media/9.webp">
+<link rel="stylesheet" href="/media/font.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/preferences.js"></script>
+<script src="/media/gsap.min.js" defer></script>
+<script src="/media/ScrollTrigger.min.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-3 5 7-1 12 6 17-1 27 5 20.2 13Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></symbol>
+<symbol id="mark" viewBox="0 0 40 40"><path d="M3 37V19a17 17 0 0 1 34 0v18M8 37V19a12 12 0 0 1 24 0v18M13 37V19a7 7 0 0 1 14 0v18M3 37h10l14-12M27 37h10"/></symbol>
+</svg>
+<a class="skip" href="#collection">Skip to residences</a>
+<header>
+<a class="brand" href="#journey"><svg aria-hidden="true"><use href="#mark"/></svg><span>Private homes in India · Demo</span></a>
+<nav aria-label="Main"><a href="#collection">Residences</a><a href="#places">Locations</a>
+<button data-act="saved"><svg aria-hidden="true"><use href="#heart"/></svg>Saved<span id="savedCount"></span></button>
+<button id="motion" data-act="motion" aria-label="Pause motion"></button>
+<button data-act="menu">Menu<svg aria-hidden="true"><path d="M1 9h22M1 15h22"/></svg></button></nav>
+</header>
+<main>
+<div id="journey">
+<section id="top" aria-label="Featured residences">
+<div class="frame" id="cover"><img src="/media/9.webp" fetchpriority="high" alt="Garden house at twilight"></div>
+<h1><svg viewBox="0 0 1200 215" aria-label="Aangan" role="img"><text x="0" y="194" textLength="1200" lengthAdjust="spacingAndGlyphs">AANGAN</text></svg></h1>
+<div class="coverBottom wrap">
+<div class="identity">
+<div aria-live="polite" class="caption"><div class="locality"><svg aria-hidden="true"><use href="#pin"/></svg><span id="location">Alibaug, Maharashtra</span></div><h2 id="homeName">The Banyan House</h2></div>
+<div class="actions"><button class="filmBtn" data-act="film"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Play film</button><button class="primary" data-act="open">Explore residence<svg class="up" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</div>
+<div class="transport">
+<div id="timeline" aria-hidden="true"></div>
+<div class="pager"><button class="circle" data-act="prev" aria-label="Previous home"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button><button class="circle" data-act="next" aria-label="Next home"><svg aria-hidden="true"><use href="#arrow"/></svg></button><span id="position">01</span><div class="track"><i></i></div><span id="total">04</span></div>
+<a class="scroll" href="#inside">Scroll to enter<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<button id="peek" data-act="next" aria-label="Next residence"></button>
+</div>
+</div>
+<div class="passage" inert>
+  <div class="dusk"></div>
+  <div class="door"><div class="room"><img alt=""><div class="doorShade"></div></div></div>
+  <div class="invitation" aria-hidden="true">Step inside</div>
+  <div class="interior wrap">
+    <div><p id="address"></p><h2 id="rooms"></h2></div>
+    <button class="primary" data-act="floor">View floor plan<svg class="up" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</div>
+</section>
+<div id="inside" aria-hidden="true"></div>
+</div>
+<section class="wrap panel" id="collection">
+<div class="row"><h2>Residences</h2><button class="under" data-act="saved">View saved homes <svg aria-hidden="true"><use href="#heart"/></svg></button></div>
+<p class="note">Sample homes and prices for this portfolio</p>
+<form id="filters">
+<label>Search<input type="search" name="q" placeholder="Home or neighbourhood"></label>
+<label>Location<select name="place"><option value="">All locations</option></select></label>
+<label>Bedrooms<select name="beds"><option value="">Any size</option><option value="3">3 or more</option><option value="4">4 or more</option><option value="5">5 or more</option></select></label>
+<label>Budget<select name="price"><option value="">Any budget</option><option value="10">Up to ₹10 Cr</option><option value="15">Up to ₹15 Cr</option><option value="20">Up to ₹20 Cr</option></select></label>
+<button type="reset" class="under">Reset</button>
+</form>
+<p id="status" role="status">Loading residences…</p><div id="results"></div>
+</section>
+<section class="feature" id="cinema">
+<div class="frame"><img loading="lazy" src="/media/28.webp" alt="Sunset over the timber facade"><video id="reel" muted playsinline preload="none" aria-hidden="true"></video></div>
+<div class="wrap theatre">
+<div class="row"><div><h2>House films</h2><p id="filmName"></p></div><button class="bigPlay circle" data-act="watch" aria-label="Play property film"><svg aria-hidden="true"><use href="#play"/></svg></button></div>
+<div class="screening"><div id="playlist"></div><button data-act="pause" aria-label="Pause preview" class="circle" id="pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</div>
+</section>
+<section id="places" class="wrap panel"><div><h2>Locations</h2><div id="areas"></div></div><div id="destination" class="frame"></div></section>
+<section class="dark" id="visit"><img src="/media/28.webp" alt="" loading="lazy"><div class="wrap panel row"><div><h2>A private viewing</h2><p>Choose a home and a time to visit</p></div><button class="primary" data-act="book">Request a viewing <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></button></div></section>
+</main>
+<footer class="dark"><div class="wrap row"><a href="/privacy">Privacy &amp; terms</a><a href="#journey" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Aangan</a><button data-act="about">About the collection</button><a href="/admin">Management</a><button data-act="motion">Reduce motion</button><a href="#journey">Back to top</a></div></footer>
+<dialog id="sheet" aria-label="Residence information" inert>
+  <div id="sheetContent"></div>
+  <div class="split" hidden>
+    <div class="gallery"></div>
+    <div class="info">
+      <div id="overview"></div>
+      <section>
+        <h3>Floor study</h3>
+        <p>Slide the levels apart to compare the two floors. This model illustrates the layout concept and is not to scale.</p>
+        <iframe title="Interactive floor comparison" src="/plans/index.html"></iframe>
+      </section>
+    </div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Property tour"></dialog>
+<dialog id="booking" aria-label="Private viewing"></dialog>
+<noscript>Enable JavaScript to browse properties and request a viewing.</noscript>
+</body></html>

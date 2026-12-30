@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Management · Aangan</title>
+  <link rel="stylesheet" href="/media/font.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/media/gsap.min.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/">Aangan</a>
+      <span class="kicker">Management</span>
+      <a class="visit" href="/" target="_blank" rel="noopener">View site <span aria-hidden="true">↗</span></a>
+      <button id="logout" class="link" hidden>Sign out</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="loading" role="status">Opening management…</p>
+    <section id="gate" hidden>
+      <form id="login">
+        <p class="kicker">Private access</p>
+        <h1>Sign in</h1>
+        <p>Manage homes and private viewing requests.</p>
+        <label for="password">Management password</label>
+        <div class="password">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="show" class="link" aria-controls="password">Show</button>
+        </div>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <p class="hint">Use the management password set by the portfolio owner.</p>
+      </form>
+      <img class="cover" src="/media/9.webp" alt="" fetchpriority="low">
+    </section>
+    <section id="desk" hidden>
+      <nav aria-label="Manage">
+        <button id="homes" aria-pressed="true">Homes <span></span></button>
+        <button id="viewings" aria-pressed="false">Viewings <span></span></button>
+      </nav>
+      <div class="heading">
+        <div><h1 id="title"></h1><p id="summary"></p></div>
+        <button class="primary" id="create"><span aria-hidden="true">+</span> Add home</button>
+      </div>
+      <div class="tools">
+        <input type="search" id="search" aria-label="Search">
+        <select id="filter" aria-label="Filter by status"></select>
+        <button id="refresh" class="link">Refresh</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div id="list"></div>
+      <div id="pages" class="buttons" hidden>
+        <button id="previous" class="outline">Previous</button>
+        <span id="page" aria-live="polite"></span>
+        <button id="next" class="outline">Next</button>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to sign in.</noscript>
+  </main>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="details">
+      <div class="dialogHead">
+        <h2 id="editorTitle"></h2>
+        <button class="close" type="button" aria-label="Close editor">×</button>
+      </div>
+      <div class="fields">
+        <label class="full">Home name<input name="name" required maxlength="100" autofocus></label>
+        <label class="wide">Location<input name="location" placeholder="Alibaug, Maharashtra" maxlength="150" required></label>
+        <label>Type<input name="type" list="types" maxlength="60" required></label>
+        <datalist id="types"></datalist>
+        <label class="wide">Price (₹ crore)<input name="price" type="number" step="any" min="0.000001" max="1000000" required></label>
+        <label>Area (sq ft)<input name="area" type="number" min="1" required></label>
+        <label>Bedrooms<input name="beds" type="number" min="1" required></label>
+        <label>Bathrooms<input name="baths" type="number" min="1" required></label>
+        <label>Status<select name="published"><option value="true">Published</option><option value="false">Archived</option></select></label>
+        <label class="full">Description<textarea name="description" rows="4" maxlength="3000" required></textarea></label>
+        <fieldset class="full">
+          <legend>Demo photos</legend>
+          <p class="hint">Select photos in display order. The first is the cover. Select again to remove.</p>
+          <div id="photos"></div>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <p id="editorError" class="error" role="alert"></p>
+        <button type="button" class="link close">Cancel</button>
+        <button class="primary" type="submit">Save home</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

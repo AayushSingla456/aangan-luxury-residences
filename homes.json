@@ -1,0 +1,76 @@
+[
+  {
+    "id": "1",
+    "name": "The Banyan House",
+    "location": "Alibaug, Maharashtra",
+    "type": "Villa",
+    "price": 18.5,
+    "beds": 4,
+    "baths": 5,
+    "area": 6840,
+    "description": "A mature tree anchors the lawn. The dining room opens straight onto the grass, with a shaded upper floor set back behind timber screens.",
+    "images": [
+      "/media/9.webp",
+      "/media/15.webp",
+      "/media/16.webp",
+      "/media/28.webp",
+      "/media/29.webp",
+      "/media/3.webp"
+    ],
+    "published": true
+  },
+  {
+    "id": "2",
+    "name": "Casa Sol",
+    "location": "Assagao, Goa",
+    "type": "Villa",
+    "price": 12.8,
+    "beds": 4,
+    "baths": 4,
+    "area": 5240,
+    "description": "A long pool runs beside the living room. Deep balconies shade the bedrooms and a covered terrace keeps the dining table outdoors.",
+    "images": [
+      "/media/10.webp",
+      "/media/1.webp",
+      "/media/23.webp",
+      "/media/26.webp"
+    ],
+    "published": true
+  },
+  {
+    "id": "3",
+    "name": "The Grove",
+    "location": "Whitefield, Bengaluru",
+    "type": "House",
+    "price": 8.6,
+    "beds": 3,
+    "baths": 4,
+    "area": 4180,
+    "description": "A sheltered entrance opens into a sequence of quiet rooms. Timber, pale walls and broad windows bring the garden into the house.",
+    "images": [
+      "/media/17.webp",
+      "/media/6.webp",
+      "/media/22.webp",
+      "/media/24.webp"
+    ],
+    "published": true
+  },
+  {
+    "id": "4",
+    "name": "Pearl Court",
+    "location": "Aldona, Goa",
+    "type": "Villa",
+    "price": 21,
+    "beds": 5,
+    "baths": 6,
+    "area": 7620,
+    "description": "Two floors of wide terraces face the pool. Tall sliding doors connect the main salon with the water while the bedrooms sit above the garden.",
+    "images": [
+      "/media/2.webp",
+      "/media/8.webp",
+      "/media/21.webp",
+      "/media/4.webp"
+    ],
+    "published": true
+  }
+]

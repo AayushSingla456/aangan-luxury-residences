@@ -1,0 +1,12 @@
+{
+  "name": "estate-film-tools",
+  "private": true,
+  "scripts": {
+    "render": "node films.cjs render",
+    "verify": "node films.cjs verify"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "@ffprobe-installer/win32-x64": "5.1.0"
+  }
+}

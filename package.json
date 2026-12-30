@@ -1,0 +1,20 @@
+{
+  "name": "aangan-residences",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup-admin": "node credentials.mjs",
+    "test": "node security-check.mjs && node run-check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  },
+  "dependencies": {
+    "gsap": "3.15.1"
+  }
+}
