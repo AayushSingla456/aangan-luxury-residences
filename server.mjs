@@ -5,6 +5,7 @@ import { join, extname, resolve, sep } from 'node:path'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { pipeline } from 'node:stream/promises'
+import seedHomes from './homes.json' with { type: 'json' }
 
 import { authentication } from './credentials.mjs'
 import { check, event, transport, headers, safeguards } from './security.mjs'
@@ -120,7 +121,7 @@ function validateHome(input, id) {
 
 // Seed once. An archived collection must stay archived across restarts.
 if (!db.prepare('SELECT 1 FROM homes LIMIT 1').get()) {
-  const seed = JSON.parse(readFileSync(join(root, 'homes.json'), 'utf8').replace(/^\uFEFF/, ''))
+  const seed = seedHomes
   db.exec('BEGIN')
   try {
     for (const item of seed) {
