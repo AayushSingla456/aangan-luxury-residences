@@ -16,3 +16,6 @@ Aangan-preview.mp4
 plans/*.png
 plans/hairline-villa.html
 
+
+.vercel
+.env*
