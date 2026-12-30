@@ -27,7 +27,7 @@
   ],
   "functions": {
     "api/index.mjs": {
-      "includeFiles": ["homes.json", "media/**", "plans/**"]
+        "includeFiles": "{homes.json,media/**,plans/**}"
     }
   }
 }
