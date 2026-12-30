@@ -27,8 +27,10 @@ const authenticate = authentication(production)
 const dbPath = process.env.DB_PATH ||
   (production ? (process.env.VERCEL ? '/tmp/aangan.sqlite' : 'portfolio-demo.sqlite') : 'estate.sqlite')
 if (production) {
-  check(/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(process.env.PRIVACY_EMAIL || ''),
-    'Set PRIVACY_EMAIL to a monitored public contact address.')
+  const contactEmail = /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(process.env.PRIVACY_EMAIL || '')
+  const contactUrl = /^https:\/\/[^\s]+$/.test(process.env.PRIVACY_CONTACT_URL || '')
+  check(contactEmail || contactUrl,
+    'Set PRIVACY_EMAIL or PRIVACY_CONTACT_URL to a monitored public contact.')
   check(resolve(root, dbPath) !== resolve(root, 'estate.sqlite'), 'Use a separate demo database.')
 }
 const db = new DatabaseSync(dbPath === ':memory:' ? dbPath : resolve(root, dbPath))
@@ -334,8 +336,9 @@ const server = createServer(async (req, res) => {
     }
     if (path === '/plans/index.html') headers(res,true)
     if (path === '/privacy' && ['GET','HEAD'].includes(req.method)) {
-      const contact = production ? process.env.PRIVACY_EMAIL : null
-      const link = contact ? '<a href="mailto:'+contact+'">'+contact+'</a>' : 'the person who provided this local preview'
+      const contact = production ? (process.env.PRIVACY_EMAIL || process.env.PRIVACY_CONTACT_URL) : null
+      const href = contact?.startsWith('http') ? contact : 'mailto:'+contact
+      const link = contact ? '<a href="'+href+'">'+contact+'</a>' : 'the person who provided this local preview'
       res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8' })
       return res.end(readFileSync(join(root,'privacy.html'),'utf8').replace('{{contact}}',link))
     }
